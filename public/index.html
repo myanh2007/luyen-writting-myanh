@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenWrite 1-1 — Gia sư IELTS Writing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mascot" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" xmlns="http://www.w3.org/2000/svg">
+            <rect width="40" height="40" rx="12" fill="#58CC02"/>
+            <path d="M12 24c0-7 6-12 15-12-1 9-5 15-12 15-1.5 0-2.5-.4-3-1z" fill="#FFFFFF"/>
+            <path d="M12 27l8-8" stroke="#46A302" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">GreenWrite <span class="brand-pill">1-1</span></div>
+          <div class="brand-sub">IELTS Writing • Band 6.5–7.5</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button id="nav-learn-btn" class="nav-btn active" type="button">
+          <span class="nav-icon">📘</span> Học &amp; Luyện tập
+        </button>
+        <button id="nav-tutor-btn" class="nav-btn" type="button">
+          <span class="nav-icon">✏️</span> Chữa bài (Gia sư)
+          <span id="pending-badge" class="pending-badge hidden">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <!-- LEARNING WORKSPACE -->
+    <section id="learn-view" class="workspace-grid">
+      <aside class="sidebar" aria-label="Danh sách dạng bài IELTS Writing">
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">IELTS WRITING TASK 1</div>
+          <div id="task1-nav-list" class="topic-list"></div>
+        </div>
+
+        <div class="sidebar-group">
+          <div class="sidebar-group-title">IELTS WRITING TASK 2</div>
+          <div id="task2-nav-list" class="topic-list"></div>
+        </div>
+      </aside>
+
+      <div class="content-area">
+        <div id="topic-header-card" class="topic-header-card"></div>
+
+        <div class="workspace-tabs-bar">
+          <div class="tab-pills" role="tablist">
+            <button id="tab-theory-btn" class="tab-pill active" role="tab" aria-selected="true" type="button">
+              Tab 1: Lý thuyết &amp; Công thức
+            </button>
+            <button id="tab-practice-btn" class="tab-pill" role="tab" aria-selected="false" type="button">
+              Tab 2: Bài tập ứng dụng
+            </button>
+          </div>
+
+          <button id="open-graded-modal-btn" class="btn btn-outline-green btn-sm" type="button">
+            📂 Xem bài đã chữa
+          </button>
+        </div>
+
+        <div id="tab-theory-panel" class="tab-panel"></div>
+        <div id="tab-practice-panel" class="tab-panel hidden"></div>
+      </div>
+    </section>
+
+    <!-- TUTOR GRADING VIEW -->
+    <section id="tutor-view" class="tutor-shell hidden"></section>
+  </main>
+
+  <!-- STUDENT GRADED FEEDBACK MODAL -->
+  <div id="graded-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="graded-modal-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <div>
+          <h2 id="graded-modal-title">Bài làm &amp; Phản hồi từ Gia sư</h2>
+          <p class="modal-subtitle">Nhập tên học sinh để lọc và xem lại nhận xét, bản sửa mẫu và điểm Band</p>
+        </div>
+        <button id="close-graded-modal-btn" class="icon-close-btn" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <div id="graded-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- CHANGE PIN MODAL -->
+  <div id="pin-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="pin-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h2 id="pin-modal-title">Đổi mã PIN gia sư</h2>
+        <button id="close-pin-modal-btn" class="icon-close-btn" type="button" aria-label="Đóng">✕</button>
+      </div>
+      <form id="change-pin-form" class="modal-body stack-md">
+        <label class="field-label">
+          Mã PIN mới (4–8 chữ số)
+          <input id="new-pin-input" class="input-field" type="password" inputmode="numeric" minlength="4" maxlength="8" required placeholder="Nhập mã PIN mới" />
+        </label>
+        <div class="row-end">
+          <button type="button" id="cancel-pin-modal-btn" class="btn btn-secondary btn-sm">Hủy</button>
+          <button type="submit" class="btn btn-primary btn-sm">Lưu mã PIN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
